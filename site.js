@@ -3,15 +3,15 @@ const carousel = byId('carousel');
 const player = byId('player');
 const indexDialog = byId('index');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const idOf = work => work.url.replace(/\/$/, '').split('/').pop();
+const idOf = work => work.id || work.url.replace(/\/$/, '').split('/').pop();
 const format = number => String(number).padStart(2, '0');
-const ordered = [...works].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+const ordered = [...works].sort((a, b) => Date.parse(b.publishedAt || b.completedAt) - Date.parse(a.publishedAt || a.completedAt));
 const themes = ['Все', 'Рецепты', 'Сочетания', 'Познавательные', 'Анонсы', 'Короткие истории', 'Юмор', 'Музыка'];
 const numbers = new Map(ordered.map((work, i) => [work, format(i + 1)]));
 let selection = ordered;
 let active = 0;
 let ticking = false;
-const archiveVideos = new Set(['DeKo2iAON6X', 'De1_gShuPhz', 'Df_GzcJIinT', 'DdkEo6iOtiW']);
+const archiveVideos = new Set(['DeKo2iAON6X', 'De1_gShuPhz', 'Df_GzcJIinT', 'DdkEo6iOtiW', 'tastings-glass-dec-07-09']);
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -28,6 +28,7 @@ function showVideo(work) {
   byId('description').textContent = work.description;
   renderProductionNote(byId('player-production'), id);
   byId('original').href = work.url;
+  byId('original').textContent = work.completedAt ? 'Открыть кейс' : "Открыть оригинал ↗";
   byId('original').hidden = Boolean(work.originalUnavailable);
   const screen = byId('screen');
   if (archiveVideos.has(id)) {

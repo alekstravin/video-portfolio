@@ -28,10 +28,10 @@ function showVideo(work) {
   byId('description').textContent = work.description;
   renderProductionNote(byId('player-production'), id);
   byId('original').href = work.url;
-  byId('original').textContent = work.completedAt ? 'Открыть кейс' : "Открыть оригинал ↗";
+  byId('original').textContent = work.id ? 'Открыть кейс' : "Открыть оригинал ↗";
   byId('original').hidden = Boolean(work.originalUnavailable);
   const screen = byId('screen');
-  if (archiveVideos.has(id)) {
+  if (work.id || archiveVideos.has(id)) {
     const video = element('video', '', 'archive-film');
     video.src = 'assets/films/' + id + '.mp4';
     video.poster = 'assets/posters/' + id + '.webp';

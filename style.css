@@ -95,6 +95,18 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(9px)}
   font-size: clamp(15px, 1.4vw, 21px);
 }
 
+.recent-nav {
+  margin: 0 var(--pad) 14px;
+  padding: 11px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  font-size: 14px;
+}
+.recent-nav strong { color: var(--muted); font-weight: 500; }
+.recent-nav a { text-decoration: underline; text-underline-offset: 4px; }
+
 .featured {
   margin: 0 var(--pad);
   padding: 0 0 clamp(25px, 4vw, 50px);

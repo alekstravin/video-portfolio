@@ -28,7 +28,7 @@ function showVideo(work) {
   byId('description').textContent = work.description;
   renderProductionNote(byId('player-production'), id);
   byId('original').href = work.url;
-  byId('original').textContent = work.id ? 'Открыть кейс' : "Открыть оригинал ↗";
+  byId('original').textContent = work.originalLabel || (work.id ? 'Открыть кейс' : "Открыть оригинал ↗");
   byId('original').hidden = Boolean(work.originalUnavailable);
   const screen = byId('screen');
   if (work.id || archiveVideos.has(id)) {
